@@ -553,7 +553,7 @@ function revealGroups(){const all=[...document.querySelectorAll('#slide .build')
 function stepCount(){return lesson?lesson.frames.length:revealGroups().length}
 function atEnd(){return lesson?lesson.index===lesson.frames.length-1:build>=stepCount()}
 function applyBuild(){revealGroups().forEach((group,i)=>group.forEach(e=>e.classList.toggle('shown',i<build)));focusBuildStep();controls()}
-function advance(){if(lesson){if(!atEnd()){lesson.index++;updateEngine()}}else{build=Math.min(stepCount(),build+1);applyBuild()}if(atEnd())pause()}
+function advance(){if(lesson){if(!atEnd()){lesson.index++;updateEngine()}}else{build=Math.min(stepCount(),build+1);applyBuild()}if(atEnd())robotPreviousPause()}
 function previousStep(){pause();if(lesson){lesson.index=Math.max(0,lesson.index-1);updateEngine()}else{build=Math.max(0,build-1);applyBuild()}}
 function restart(){pause();if(lesson){lesson.index=0;updateEngine()}else{build=0;applyBuild()}}
 function showAll(){pause();if(lesson){lesson.index=lesson.frames.length-1;updateEngine()}else{build=stepCount();applyBuild()}}
